@@ -149,6 +149,52 @@
             box-shadow: 0 0 0 3px #8FA99520;
         }
 
+
+        /* PREMIUM PASSWORD TOGGLE */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 50px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #819486;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            z-index: 5;
+        }
+
+        .toggle-password:hover {
+            background: #EDF3EB;
+            color: #173F2B;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .toggle-password:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .toggle-password svg {
+            width: 19px;
+            height: 19px;
+            stroke-width: 1.7;
+        }
+
+
         .register-button {
             width: 100%;
             padding: 14px;
@@ -216,6 +262,8 @@
                 padding: 30px 25px;
             }
         }
+
+    
     </style>
 </head>
 
@@ -285,12 +333,56 @@
 
                 <div class="form-group">
                     <label for="id_password">Kata Sandi</label>
-                    {{ form.password }}
+                    
+                    <div class="password-wrapper">
+                        {{ form.password }}
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('id_password')"
+                            aria-label="Lihat kata sandi"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label for="id_konfirmasi_password">Konfirmasi Kata Sandi</label>
-                    {{ form.konfirmasi_password }}
+                    
+                    <div class="password-wrapper">
+                        {{ form.konfirmasi_password }}
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('id_konfirmasi_password')"
+                            aria-label="Lihat konfirmasi kata sandi"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <button type="submit" class="register-button">
@@ -308,6 +400,18 @@
     </div>
 
 </div>
+
+<script>
+    function togglePassword(id) {
+        const input = document.getElementById(id);
+
+        if (input.type === "password") {
+            input.type = "text";
+        } else {
+            input.type = "password";
+        }
+    }
+</script>
 
 </body>
 </html>
