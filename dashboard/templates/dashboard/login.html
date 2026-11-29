@@ -354,9 +354,21 @@
                 </button>
             </div>
         </div>
+            <button type="submit" class="login-button">
+                Masuk
+            </button>
+        </form>
 
-        
-        <script>
+        <p class="register-text">
+            Belum punya akun?
+            <a href="{% url 'daftar' %}">Daftar sekarang</a>
+        </p>
+
+        </div>
+    </div>
+</div>
+
+<script>
     function togglePassword() {
         const input = document.getElementById("password");
 
