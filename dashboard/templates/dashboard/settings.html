@@ -38,6 +38,31 @@
             margin-bottom: 28px;
         }
 
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: white;
+            border: 1px solid #e8eee5;
+            color: #315b40;
+            text-decoration: none;
+            margin-bottom: 18px;
+            transition: .2s ease;
+        }
+
+        .back-button:hover {
+            background: #edf4eb;
+            transform: translateX(-3px);
+        }
+
+        .back-button svg {
+            width: 21px;
+            height: 21px;
+        }
+
         .page-header h1 {
             font-family: 'Playfair Display', serif;
             font-size: 32px;
@@ -519,8 +544,14 @@ body.tema-gelap-aktif #tentangModal .tentang-logo h3 {
     <div class="container">
 
         <header class="page-header">
+
+            <a href="{% url 'home' %}" class="back-button">
+                <i data-lucide="arrow-left"></i>
+            </a>
+
             <h1>Pengaturan</h1>
             <p>Atur pengalaman penggunaan Cahaya Doa sesuai kebutuhanmu.</p>
+
         </header>
 
         <div class="settings-card" onclick="bukaProfil()">
