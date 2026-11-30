@@ -89,12 +89,11 @@ def settings(request):
 
 @login_required(login_url='login')
 def profil(request):
-    pengguna = request.use
+    pengguna = request.user
 
     return render(request, 'dashboard/profil.html', {
-        'pengguna':pengguna
+        'pengguna': pengguna
     })
-
 
 @login_required(login_url='login')
 def explore(request):
