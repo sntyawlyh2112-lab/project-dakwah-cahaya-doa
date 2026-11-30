@@ -20,6 +20,13 @@
             background: #f3f6f0;
             color: #183c29;
             padding: 35px;
+
+            min-height: 100vh;
+            height: auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
         }
 
         .container {
@@ -92,19 +99,30 @@
         }
 
         @media (max-width: 600px) {
-            body {
-                padding: 20px 14px;
-            }
+    body {
+        padding: 20px 14px;
+        min-height: 100vh;
+        height: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+    }
 
-            .page-header h1 {
-                font-size: 27px;
-            }
+    .container {
+        width: 100%;
+        padding-bottom: 30px;
+    }
 
-            .settings-card {
-                padding: 17px;
-                gap: 13px;
-            }
-        }
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .settings-card {
+        padding: 17px;
+        gap: 13px;
+    }
+}
 
         .settings-icon {
             width: 52px;

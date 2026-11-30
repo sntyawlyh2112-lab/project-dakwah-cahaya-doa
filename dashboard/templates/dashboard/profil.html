@@ -548,11 +548,14 @@
         foto: 'cahayaFoto'
     };
 
-    function tampilkanProfil() {
-        const nama = localStorage.getItem(kunci.nama) || 'Nama Pengguna';
-        const email = localStorage.getItem(kunci.email) || 'Email belum ditambahkan';
-        const bio = localStorage.getItem(kunci.bio) || 'Belum ada informasi profil.';
-        const foto = localStorage.getItem(kunci.foto);
+        function tampilkanProfil() {
+            const namaAkun = "{{ pengguna.first_name|default:pengguna.username|escapejs }}";
+            const emailAkun = "{{ pengguna.email|default:'Email belum ditambahkan'|escapejs }}";
+
+            const nama = localStorage.getItem(kunci.nama) || namaAkun;
+            const email = localStorage.getItem(kunci.email) || emailAkun;
+            const bio = localStorage.getItem(kunci.bio) || 'Belum ada informasi profil.';
+            const foto = localStorage.getItem(kunci.foto);
 
         document.getElementById('tampilanNama').textContent = nama;
         document.getElementById('tampilanEmail').textContent = email;
